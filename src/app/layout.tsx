@@ -1,75 +1,71 @@
 import type { Metadata, Viewport } from "next";
-import { Inter, Manrope } from "next/font/google";
+import { Cormorant_Garamond, Inter, JetBrains_Mono } from "next/font/google";
 import Script from "next/script";
-import { StickyHeader } from "@/components/header/StickyHeader";
+import { Header } from "@/components/header/Header";
 import { Footer } from "@/components/footer/Footer";
-import { FloatingCallBar } from "@/components/ui/FloatingCallBar";
+import { FloatingActions } from "@/components/ui/FloatingActions";
+import { RevealProvider } from "@/components/ui/RevealProvider";
 import { SITE } from "@/lib/site";
 import { localBusinessSchema } from "@/lib/schema";
 import "./globals.css";
 
-const inter = Inter({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-body",
+const display = Cormorant_Garamond({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
   display: "swap",
 });
 
-const manrope = Manrope({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-display",
+const sans = Inter({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-inter",
   display: "swap",
-  weight: ["600", "700", "800"],
+});
+
+const mono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500"],
+  variable: "--font-jetbrains-mono",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} · Mersin'in 7/24 Güvenilir Taksisi`,
-    template: `%s · ${SITE.name}`,
+    default: "Liva Taksi · Mersin'in Premium Taksi Hizmeti",
+    template: "%s · Liva Taksi",
   },
   description:
-    "Mersin'de 7/24 hizmet veren Liva Taksi. Şehir içi, havalimanı transferi ve şehirler arası ulaşım. Sabit fiyat, dakik servis. Hemen arayın.",
-  applicationName: SITE.name,
-  authors: [{ name: SITE.name }],
-  generator: "Next.js",
-  keywords: [
-    "Mersin taksi",
-    "Liva Taksi",
-    "Mersin havalimanı transfer",
-    "Adana havalimanı taksi",
-    "Mersin şehirler arası taksi",
-    "7/24 taksi Mersin",
-    "Mezitli taksi",
-    "Erdemli taksi",
-    "Tarsus taksi",
-  ],
-  icons: {
-    icon: [
-      { url: "/favicon.ico" },
-      { url: "/favicon.svg", type: "image/svg+xml" },
-    ],
-    apple: "/apple-touch-icon.png",
+    "Mersin'de 7/24 güvenilir taksi. Sabit fiyat havalimanı transferi, çok dilli şoför, Mercedes filosu. Hemen ara.",
+  openGraph: {
+    type: "website",
+    locale: "tr_TR",
+    url: SITE.url,
+    title: "Liva Taksi · Mersin Premium Taksi",
+    description: "Mersin'de 7/24 güvenilir taksi. Sabit fiyat havalimanı transferi, çok dilli şoför, Mercedes filosu.",
+    images: [{ url: "/images/og.jpg", width: 1200, height: 630 }],
   },
+  alternates: { canonical: SITE.url },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B1F3A",
+  themeColor: "#0A0A0A",
   width: "device-width",
   initialScale: 1,
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="tr" className={`${inter.variable} ${manrope.variable}`}>
-      <body className="min-h-screen flex flex-col pb-20 md:pb-0">
-        <StickyHeader />
-        <main className="flex-1">{children}</main>
-        <Footer />
-        <FloatingCallBar />
+    <html lang="tr" className={`${display.variable} ${sans.variable} ${mono.variable}`}>
+      <body className="bg-bg text-cream font-sans antialiased">
+        <RevealProvider>
+          <Header />
+          <main>{children}</main>
+          <Footer />
+        </RevealProvider>
+        <FloatingActions />
         <Script
           id="ld-business"
           type="application/ld+json"

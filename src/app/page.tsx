@@ -1,13 +1,16 @@
 import Script from "next/script";
 import { Hero } from "@/components/hero/Hero";
-import { TrustBand } from "@/components/trust/TrustBand";
+import { TrustStrip } from "@/components/trust/TrustStrip";
 import { ServiceCards } from "@/components/services/ServiceCards";
-import { RegionList } from "@/components/regions/RegionList";
-import { AirportTeaser } from "@/components/airport/AirportTeaser";
-import { HowItWorks } from "@/components/how/HowItWorks";
-import { Testimonials } from "@/components/testimonials/Testimonials";
+import { FareCalculator } from "@/components/calculator/FareCalculator";
+import { Capabilities } from "@/components/capabilities/Capabilities";
+import { MersinMap } from "@/components/map/MersinMap";
+import { DriversSection } from "@/components/drivers/DriversSection";
+import { Reviews } from "@/components/reviews/Reviews";
+import { Comparison } from "@/components/comparison/Comparison";
 import { Faq } from "@/components/faq/Faq";
 import { ContactCTA } from "@/components/contact/ContactCTA";
+import { SectionIntro } from "@/components/ui/SectionIntro";
 import { faqSchema } from "@/lib/schema";
 import { pageMetadata } from "@/lib/seo";
 
@@ -22,14 +25,35 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <TrustBand />
+      <TrustStrip />
+
+      {/* Fare Calculator */}
+      <section style={{
+        background: "var(--surface)",
+        paddingBlock: "clamp(3rem, 6vw, 6rem)",
+      }}>
+        <div className="container">
+          <SectionIntro
+            align="center"
+            eyebrow="Fiyat Hesaplayıcı"
+            title={<>Anında <span className="display-italic" style={{ color: "var(--gold-2)" }}>tahmini fiyat.</span></>}
+            desc="Nereden-nereye seçin, anında tahmini ücreti görün. Net fiyat ve rezervasyon için bizi arayın."
+          />
+          <div style={{ marginTop: 48, maxWidth: 1080, marginInline: "auto" }}>
+            <FareCalculator embedded />
+          </div>
+        </div>
+      </section>
+
       <ServiceCards />
-      <RegionList />
-      <AirportTeaser />
-      <HowItWorks />
-      <Testimonials />
+      <Capabilities />
+      <MersinMap />
+      <DriversSection />
+      <Reviews />
+      <Comparison />
       <Faq />
       <ContactCTA />
+
       <Script
         id="ld-faq"
         type="application/ld+json"

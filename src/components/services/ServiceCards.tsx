@@ -1,76 +1,132 @@
-import Link from "next/link";
+import { SERVICES } from "@/lib/services";
+import { SectionIntro } from "@/components/ui/SectionIntro";
+import { Icon } from "@/components/ui/Icon";
 
 export function ServiceCards() {
-  return (
-    <section className="section">
-      <div className="container">
-        <div className="max-w-2xl">
-          <p className="text-accent-strong font-display font-bold text-sm uppercase tracking-widest">Hizmetlerimiz</p>
-          <h2 className="mt-2 font-display font-extrabold text-ink text-3xl sm:text-4xl lg:text-5xl tracking-tight">
-            Mersin'de nereye gitmek isterseniz, yanınızdayız.
-          </h2>
-        </div>
+  const [airport, city, intercity] = SERVICES;
 
-        {/* Bento layout: airport is the hero card */}
-        <div className="mt-10 grid gap-5 lg:grid-cols-3 lg:auto-rows-[280px]">
-          {/* Airport — large */}
-          <Link
-            href="/havalimani-transferi"
-            className="group relative lg:col-span-2 lg:row-span-2 rounded-3xl bg-bg text-white p-8 sm:p-10 overflow-hidden hover:shadow-lift transition-shadow"
+  return (
+    <section className="section" style={{ background: "var(--surface)" }}>
+      <div className="container">
+        <SectionIntro
+          eyebrow="Hizmetlerimiz"
+          title={<>Üç hizmet,<br /><span style={{ color: "var(--muted)" }} className="display-italic">aynı titizlik.</span></>}
+          desc="Şehir içinde taksimetre, havalimanı ve şehirler arasında sabit fiyat. Her birinde aynı temiz araç, aynı kibar şoför."
+        />
+
+        <div className="r-stack reveal" style={{
+          marginTop: 64,
+          display: "grid",
+          gridTemplateColumns: "1.4fr 1fr",
+          gap: 24,
+        }}>
+          {/* Featured — Airport */}
+          <article
+            style={{
+              position: "relative",
+              borderRadius: "var(--r-xl)",
+              overflow: "hidden",
+              minHeight: 540,
+              background: "var(--bg)",
+              color: "var(--cream)",
+            }}
           >
-            <div className="absolute -top-16 -right-16 h-72 w-72 rounded-full bg-accent/25 blur-3xl group-hover:bg-accent/35 transition-colors" aria-hidden />
-            <div className="relative flex flex-col h-full">
-              <div className="flex items-center gap-2 text-xs uppercase tracking-widest text-accent">
-                <svg viewBox="0 0 24 24" className="h-4 w-4" fill="currentColor" aria-hidden>
-                  <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5z" />
-                </svg>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={airport.photo}
+              alt={airport.title}
+              className="img-cover"
+              style={{ position: "absolute", inset: 0, filter: "brightness(0.55) saturate(0.9)" }}
+            />
+            <div style={{
+              position: "absolute", inset: 0,
+              background: "linear-gradient(180deg, rgba(10,10,10,0.4) 0%, rgba(10,10,10,0.5) 50%, rgba(10,10,10,0.95) 100%)",
+            }} />
+            <div style={{ position: "relative", padding: 40, height: "100%", display: "flex", flexDirection: "column" }}>
+              <div style={{
+                display: "inline-flex", alignItems: "center", gap: 8, alignSelf: "flex-start",
+                padding: "8px 14px",
+                background: "var(--gold)", color: "var(--bg)",
+                borderRadius: "var(--r-pill)",
+                fontSize: 10, fontWeight: 700, letterSpacing: "0.16em", textTransform: "uppercase",
+              }}>
+                <Icon name="sparkle" size={12} strokeWidth={2} />
                 En çok talep gören
               </div>
-              <h3 className="mt-3 font-display font-extrabold text-3xl sm:text-4xl lg:text-5xl leading-tight">
-                Havalimanı Transferi
-              </h3>
-              <p className="mt-3 text-white/70 max-w-md">
-                Çukurova ve Adana havalimanlarına sabit fiyat. Uçuşunuzu takip eder, gecikme olsa bile sizi bekleriz.
-              </p>
-              <div className="mt-auto flex items-center justify-between pt-8">
-                <span className="text-accent font-display font-bold inline-flex items-center gap-2">
-                  Fiyatları görüntüle
-                  <svg viewBox="0 0 24 24" className="h-5 w-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <path d="M5 12h14M13 6l6 6-6 6" />
-                  </svg>
-                </span>
-                <span className="rounded-full bg-accent text-bg px-4 py-2 font-display font-bold text-sm">Sabit fiyat</span>
+              <div style={{ flex: 1 }} />
+              <div style={{ fontSize: 12, color: "var(--gold)", letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: 12 }}>
+                {airport.subtitle}
               </div>
+              <h3 className="display" style={{ fontSize: 56, margin: 0, lineHeight: 1 }}>
+                {airport.title}
+              </h3>
+              <p style={{ marginTop: 16, fontSize: 15, lineHeight: 1.6, color: "rgba(245,241,232,0.75)", maxWidth: 480 }}>
+                {airport.description}
+              </p>
+              <ul style={{
+                listStyle: "none", padding: 0, margin: "24px 0 0",
+                display: "grid", gridTemplateColumns: "1fr 1fr", gap: "10px 24px",
+              }}>
+                {airport.bullets.map((b, i) => (
+                  <li key={i} style={{ display: "flex", gap: 10, fontSize: 13, color: "rgba(245,241,232,0.85)" }}>
+                    <span style={{ color: "var(--gold)", flexShrink: 0 }}><Icon name="check" size={14} strokeWidth={2} /></span>
+                    {b}
+                  </li>
+                ))}
+              </ul>
+              <a
+                href="/havalimani-transferi"
+                style={{
+                  display: "flex", alignItems: "center", gap: 12,
+                  marginTop: 32, color: "var(--gold)",
+                  fontFamily: "var(--font-sans)", fontSize: 14, fontWeight: 600, letterSpacing: "0.02em",
+                  textDecoration: "none",
+                }}
+              >
+                Detaylı incele <Icon name="arrow-right" size={18} />
+              </a>
             </div>
-          </Link>
+          </article>
 
-          {/* City */}
-          <div className="rounded-3xl bg-[#F4F6FA] p-7 flex flex-col">
-            <span className="grid place-items-center h-12 w-12 rounded-2xl bg-bg text-accent">
-              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="M3 21h18M5 21V7l7-4 7 4v14M9 9h.01M15 9h.01M9 13h.01M15 13h.01M9 17h6" />
-              </svg>
-            </span>
-            <h3 className="mt-4 font-display font-bold text-ink text-xl">Şehir İçi Taksi</h3>
-            <p className="mt-2 text-sm text-muted leading-relaxed">
-              Mersin'in tüm ilçelerine taksimetre ile dakik servis.
-            </p>
-            <span className="mt-auto text-accent-strong font-display font-bold text-sm">7/24 Hizmet →</span>
+          {/* Right column — City + Intercity */}
+          <div style={{ display: "grid", gap: 24 }}>
+            {[city, intercity].map((svc, idx) => (
+              <article
+                key={svc.id}
+                style={{
+                  position: "relative",
+                  borderRadius: "var(--r-xl)",
+                  overflow: "hidden",
+                  background: "var(--cream)",
+                  padding: 32,
+                  minHeight: 258,
+                  display: "flex", flexDirection: "column",
+                }}
+              >
+                <div style={{ fontSize: 11, color: "var(--gold-2)", letterSpacing: "0.18em", textTransform: "uppercase", marginBottom: 8, fontWeight: 600 }}>
+                  {svc.subtitle}
+                </div>
+                <h3 className="display" style={{ fontSize: 36, margin: 0, color: "var(--ink)", lineHeight: 1.05 }}>
+                  {svc.title}
+                </h3>
+                <p style={{ marginTop: 12, fontSize: 14, lineHeight: 1.6, color: "var(--muted)", flex: 1 }}>
+                  {svc.description}
+                </p>
+                {idx === 1 && (
+                  <a
+                    href="/sehirler-arasi"
+                    style={{
+                      display: "flex", alignItems: "center", gap: 10,
+                      color: "var(--ink)", fontWeight: 600, fontSize: 13,
+                      marginTop: 16, textDecoration: "none",
+                    }}
+                  >
+                    Detaylı incele <Icon name="arrow-right" size={16} strokeWidth={2} />
+                  </a>
+                )}
+              </article>
+            ))}
           </div>
-
-          {/* Intercity */}
-          <Link href="/sehirler-arasi" className="rounded-3xl bg-[#F4F6FA] p-7 flex flex-col hover:bg-[#EDF1F7] transition-colors">
-            <span className="grid place-items-center h-12 w-12 rounded-2xl bg-bg text-accent">
-              <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="M3 12h18M3 6h18M3 18h18" />
-              </svg>
-            </span>
-            <h3 className="mt-4 font-display font-bold text-ink text-xl">Şehirler Arası</h3>
-            <p className="mt-2 text-sm text-muted leading-relaxed">
-              Adana, Antalya, Konya ve daha fazlasına konforlu yolculuk.
-            </p>
-            <span className="mt-auto text-accent-strong font-display font-bold text-sm">Detaylar →</span>
-          </Link>
         </div>
       </div>
     </section>
